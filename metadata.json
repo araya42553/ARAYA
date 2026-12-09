@@ -1,0 +1,6 @@
+{
+  "name": "ARAYA Natural Soap — สบู่สครับสมุนไพรธรรมชาติ",
+  "description": "ร้านค้าออนไลน์สบู่สครับสมุนไพรอารยา (ARAYA Body Scrub Soap) ก้อนละ 49 บาท พร้อมระบบตะกร้าสินค้า ชำระเงินหลายช่องทาง และระบบจัดการหลังบ้าน",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

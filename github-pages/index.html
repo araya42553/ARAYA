@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARAYA Natural Soap — สบู่สครับสมุนไพรธรรมชาติ ก้อนละ 49 บาท</title>
+  <meta name="description" content="ร้านค้าออนไลน์สบู่สครับสมุนไพรอารยา (ARAYA Body Scrub Soap) ก้อนละ 49 บาท สูตรมะขาม กาแฟ นมข้าว และมะเขือเทศ พร้อมระบบตะกร้าสินค้า ชำระเงินหลายช่องทาง และระบบแอดมิน" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --font-display: 'Prompt', sans-serif;
+      --font-body: 'IBM Plex Sans Thai', sans-serif;
+    }
+    html { scroll-behavior: smooth; font-family: var(--font-body); }
+    h1, h2, h3, .font-display { font-family: var(--font-display); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-[#FAF8F6] text-[#1F1B18] antialiased min-h-screen flex flex-col">
+
+  <!-- Promo Bar -->
+  <div id="promo-bar" class="bg-[#3F5E4D] text-white text-xs py-2 px-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <p class="truncate mx-auto text-center font-medium">
+        สบู่สครับสมุนไพรอารยา ก้อนละ 49 บาท · จัดส่งฟรีทั่วประเทศเมื่อสั่งซื้อครบ 5 ก้อนขึ้นไป
+      </p>
+      <button onclick="document.getElementById('promo-bar').remove()" aria-label="ปิดแถบแจ้งเตือน" class="text-white/80 hover:text-white shrink-0">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Bar (3 Zones) -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F6]/95 backdrop-blur-md border-b border-[#E5E0DA]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-8">
+      <a href="#top" class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#9E2A55] whitespace-nowrap shrink-0">
+        ARAYA
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#524943]">
+        <a href="#top" class="hover:text-[#1F1B18] hover:underline underline-offset-4 whitespace-nowrap shrink-0">หน้าแรก</a>
+        <a href="#catalog" class="hover:text-[#1F1B18] hover:underline underline-offset-4 whitespace-nowrap shrink-0">สินค้าทั้งหมด</a>
+        <a href="#story" class="hover:text-[#1F1B18] hover:underline underline-offset-4 whitespace-nowrap shrink-0">จุดเด่นสมุนไพร</a>
+        <a href="#shipping-info" class="hover:text-[#1F1B18] hover:underline underline-offset-4 whitespace-nowrap shrink-0">การจัดส่งและชำระเงิน</a>
+      </nav>
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" onclick="openCart()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#9E2A55] text-white text-xs sm:text-sm font-medium hover:bg-[#842146] transition-colors whitespace-nowrap shrink-0">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>ตะกร้าสินค้า</span>
+          <span id="cart-badge" class="hidden items-center justify-center min-w-5 h-5 px-1.5 rounded bg-white text-[#9E2A55] text-xs font-bold tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div class="lg:col-span-5 flex flex-col justify-between py-2">
+          <div>
+            <p class="text-xs font-semibold text-[#3F5E4D] tracking-wide mb-3">ARAYA BOTANICAL BODY SCRUB SOAP</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#1F1B18] leading-tight">
+              ผิวสวย ดูใส อย่างเป็นธรรมชาติ ด้วยสบู่สมุนไพรอารยา
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-[#524943] leading-relaxed">
+              คัดสรรสารสกัดสมุนไพรไทยแท้ ผสานสครับธรรมชาติเนื้อละเอียด ช่วยผลัดเซลล์ผิวอย่างอ่อนโยน พร้อมบำรุงให้ผิวนุ่มชุ่มชื้นในราคาจับต้องได้
+            </p>
+            <div class="mt-7 flex flex-wrap items-center gap-4">
+              <a href="#catalog" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#9E2A55] text-white text-sm font-semibold hover:bg-[#842146] transition-colors">
+                เลือกชมสบู่สูตรธรรมชาติ
+              </a>
+              <span class="font-display text-sm font-semibold text-[#1F1B18] tabular-nums">ราคาเพียงก้อนละ 49 บาท</span>
+            </div>
+          </div>
+          <div class="mt-10 pt-6 border-t border-[#E5E0DA] grid grid-cols-3 gap-4 text-xs">
+            <div>
+              <div class="font-display text-lg font-bold text-[#9E2A55] tabular-nums">฿49</div>
+              <div class="text-[#6B625B] mt-0.5">ราคาเดียวทุกสูตร</div>
+            </div>
+            <div>
+              <div class="font-display text-lg font-bold text-[#1F1B18] tabular-nums">5 ก้อน</div>
+              <div class="text-[#6B625B] mt-0.5">ส่งฟรีทั่วประเทศ</div>
+            </div>
+            <div>
+              <div class="font-display text-lg font-bold text-[#3F5E4D]">100%</div>
+              <div class="text-[#6B625B] mt-0.5">สารสกัดสมุนไพร</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="h-full min-h-[280px] sm:min-h-[380px] rounded-2xl overflow-hidden border border-[#E5E0DA] bg-[#F2F0EC]">
+            <img
+              src="./assets/aistudio/ARAYA_Botanical_Soap_Collection_816ac113.png"
+              alt="คอลเลกชันสบู่สครับสมุนไพรอารยา"
+              onerror="this.outerHTML = buildFallbackVisual('ARAYA Body Scrub Soap Collection', '4 สูตรสมุนไพรธรรมชาติ ก้อนละ 49 บาท')"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-[#E5E0DA]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="text-xs font-semibold text-[#9E2A55] mb-1.5">ผลิตภัณฑ์สบู่สมุนไพร</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#1F1B18]">เลือกสูตรสบู่ที่เหมาะกับผิวคุณ</h2>
+        </div>
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-[#8C8179] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="search-input"
+            type="search"
+            oninput="setSearchQuery(this.value)"
+            placeholder="ค้นหาสูตรสบู่ หรือสรรพคุณ..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E5E0DA] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#9E2A55]"
+          />
+        </div>
+      </div>
+
+      <div id="category-tabs" class="flex flex-wrap items-center gap-2 mb-8"></div>
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-[#E5E0DA]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        <div class="lg:col-span-6">
+          <div class="h-full min-h-[260px] rounded-2xl overflow-hidden border border-[#E5E0DA] bg-[#F2F0EC]">
+            <img
+              src="./assets/aistudio/Araya_Pink_Spa_Beauty_Banner_235630fd.png"
+              alt="ARAYA Body Scrub Soap"
+              onerror="this.outerHTML = buildFallbackVisual('ARAYA Herbal Craftsmanship', 'ใส่ใจในทุกก้อนเพื่อผิวสวยสุขภาพดี')"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-6 flex flex-col justify-center">
+          <p class="text-xs font-semibold text-[#3F5E4D] mb-2">คุณค่าจากธรรมชาติในทุกก้อน</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#1F1B18] leading-snug">
+            ใส่ใจตั้งแต่การคัดสรรวัตถุดิบสมุนไพรไทยแท้
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-[#524943] leading-relaxed">
+            สบู่สครับสมุนไพร ARAYA ผลิตด้วยความพิถีพิถันเพื่อผิวคนเอเชียโดยเฉพาะ ให้ฟองนุ่มละเอียด ล้างออกง่าย ไม่ทิ้งความแห้งตึง
+          </p>
+          <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-white border border-[#E5E0DA]">
+              <h3 class="font-display text-sm font-semibold text-[#1F1B18]">สมุนไพรธรรมชาติแท้</h3>
+              <p class="text-xs text-[#6B625B] mt-1">ใช้มะขาม กาแฟอาราบิก้า น้ำนมข้าว และมะเขือเทศสกัดเข้มข้น</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-[#E5E0DA]">
+              <h3 class="font-display text-sm font-semibold text-[#1F1B18]">อ่อนโยนต่อผิวแพ้ง่าย</h3>
+              <p class="text-xs text-[#6B625B] mt-1">ปราศจากสารฟอกขาว พาราเบน และสารที่ระคายเคืองผิว</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-[#E5E0DA]">
+              <h3 class="font-display text-sm font-semibold text-[#1F1B18]">ส่งฟรีเมื่อซื้อครบ 5 ก้อน</h3>
+              <p class="text-xs text-[#6B625B] mt-1">คละสูตรได้อิสระ ค่าส่งปกติ 40 บาท จัดส่งทุกวัน</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-[#E5E0DA]">
+              <h3 class="font-display text-sm font-semibold text-[#1F1B18]">ชำระเงินได้หลายช่องทาง</h3>
+              <p class="text-xs text-[#6B625B] mt-1">รองรับโอนพร้อมเพย์แนบสลิป เก็บเงินปลายทาง และบัตรเครดิต</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="shipping-info" class="bg-white border-t border-[#E5E0DA] py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <span class="font-display text-lg font-bold text-[#9E2A55]">ARAYA</span>
+        <p class="text-xs text-[#6B625B] mt-1">สบู่สครับสมุนไพรธรรมชาติ · ผิวสวย ดูใส อย่างเป็นธรรมชาติ</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs text-[#524943]">
+        <a href="#catalog" class="hover:text-[#1F1B18]">สินค้าทั้งหมด</a>
+        <a href="#story" class="hover:text-[#1F1B18]">จุดเด่นสมุนไพร</a>
+        <button type="button" onclick="openCart()" class="hover:text-[#1F1B18]">ตะกร้าสินค้า</button>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-6 pt-6 border-t border-[#EAE6E1] text-xs text-[#8C8179] flex flex-col sm:flex-row justify-between gap-2">
+      <span>© 2026 ARAYA Body Scrub Soap. สงวนลิขสิทธิ์</span>
+      <span>ค่าจัดส่ง 40 บาท (ฟรีเมื่อสั่งครบ 5 ก้อนขึ้นไป)</span>
+    </div>
+  </footer>
+
+  <!-- Modals & Drawers Root -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed bottom-5 right-5 z-50"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      products: 'araya_products_v1',
+      cart: 'araya_cart_v1',
+      orders: 'araya_orders_v1'
+    };
+    const SHIPPING_FEE = 40;
+    const FREE_SHIPPING_MIN_BARS = 5;
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'araya-tamarind',
+        name: 'สบู่สครับมะขามแท้ ARAYA',
+        englishName: 'Tamarind Herbal Scrub Soap',
+        category: 'ลดสิวและจุดด่างดำ',
+        price: 49,
+        weight: '80 กรัม',
+        image: './assets/aistudio/ARAYA_Tamarind_Scrub_Soap_Advertisement_7f33b8bc.png',
+        description: 'ผสานเนื้อมะขามเปียกแท้เข้มข้นและกรด AHA จากธรรมชาติ ช่วยลดเลือนรอยสิว จุดด่างดำ และผิวหมองคล้ำ ให้ผิวดูกระจ่างใสสม่ำเสมอ',
+        ingredients: ['เนื้อมะขามเปียกสกัดธรรมชาติ', 'น้ำผึ้งป่าแท้', 'น้ำมันมะพร้าวสกัดเย็น', 'วิตามินอี'],
+        benefits: ['ลดเลือนรอยดำจากสิว', 'ผลัดเซลล์ผิวอย่างอ่อนโยน', 'ฟองนุ่มละเอียดไม่แห้งตึง'],
+        inStock: true
+      },
+      {
+        id: 'araya-coffee',
+        name: 'สบู่สครับกาแฟอาราบิก้า ARAYA',
+        englishName: 'Arabica Coffee Scrub Soap',
+        category: 'ผลัดเซลล์ผิวและสครับ',
+        price: 49,
+        weight: '80 กรัม',
+        image: './assets/aistudio/ARAYA_Coffee_Scrub_Soap_Advertisement_a2cb1b0d.png',
+        description: 'กากกาแฟอาราบิก้าบดละเอียดพิเศษ ช่วยขัดผิวอย่างนุ่มนวลไม่บาดผิว ลดความหยาบกร้าน และเผยผิวเนียนนุ่มน่าสัมผัส',
+        ingredients: ['เมล็ดกาแฟอาราบิก้าคั่วบด', 'น้ำมันรำข้าวบริสุทธิ์', 'สารสกัดขมิ้นชัน', 'กลีเซอรีนจากพืช'],
+        benefits: ['ขจัดสิ่งสกปรกอุดตัน', 'ลดความหยาบกร้านข้อศอกและหัวเข่า', 'กลิ่นหอมกาแฟคั่วผ่อนคลาย'],
+        inStock: true
+      },
+      {
+        id: 'araya-rice',
+        name: 'สบู่นมข้าวหอมมะลิบริสุทธิ์ ARAYA',
+        englishName: 'Jasmine Rice Milk Herbal Soap',
+        category: 'ผิวกระจ่างใสและชุ่มชื้น',
+        price: 49,
+        weight: '80 กรัม',
+        image: './assets/aistudio/ARAYA_soap_rice_9112df08.webp',
+        description: 'อุดมด้วยสารสกัดน้ำนมข้าวหอมมะลิและจมูกข้าว ช่วยเติมความชุ่มชื้นล้ำลึก บำรุงผิวให้เนียนละเอียดแลดูกระจ่างใส',
+        ingredients: ['น้ำนมข้าวหอมมะลิไทยแท้', 'น้ำมันจมูกข้าว', 'วิตามินบี 3', 'เชียร์บัตเตอร์'],
+        benefits: ['บำรุงผิวแห้งกร้านให้นุ่มเด้ง', 'ปรับสีผิวให้สว่างกระจ่างใส', 'ใช้ได้ทั้งผิวหน้าและผิวกาย'],
+        inStock: true
+      },
+      {
+        id: 'araya-tomato',
+        name: 'สบู่สมุนไพรมะเขือเทศสด ARAYA',
+        englishName: 'Fresh Tomato Lycopene Soap',
+        category: 'ปลอบประโลมผิวแพ้ง่าย',
+        price: 49,
+        weight: '80 กรัม',
+        image: './assets/aistudio/ARAYA_soap_tomato_43dd5592.webp',
+        description: 'สารสกัดมะเขือเทศสดอุดมด้วยไลโคปีนและวิตามินซี ช่วยปลอบประโลมผิวที่ไวต่อแสงแดด และช่วยให้ผิวดูอมชมพูสุขภาพดี',
+        ingredients: ['สารสกัดมะเขือเทศสด', 'ว่านหางจระเข้ออร์แกนิก', 'คอลลาเจนจากพืช', 'วิตามินซี'],
+        benefits: ['ฟื้นบำรุงผิวคล้ำเสียจากแดด', 'ปลอบประโลมผิวบอบบางแพ้ง่าย', 'ผิวแลดูเรียบเนียนอมชมพู'],
+        inStock: true
+      }
+    ];
+
+    let state = {
+      products: loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS),
+      cart: loadJSON(STORAGE_KEYS.cart, []),
+      orders: loadJSON(STORAGE_KEYS.orders, []),
+      category: 'ทั้งหมด',
+      search: ''
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) {
+          localStorage.setItem(key, JSON.stringify(fallback));
+          return JSON.parse(JSON.stringify(fallback));
+        }
+        return JSON.parse(raw);
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(state.products));
+      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
+      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders));
+    }
+
+    function formatBaht(n) {
+      return '฿' + Number(n || 0).toLocaleString('th-TH');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildFallbackVisual(title, subtitle = 'ARAYA Herbal Soap') {
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F4ECEE] via-[#F2F0EC] to-[#E6ECE7] p-6 text-center">
+          <div class="w-12 h-12 rounded-xl bg-white border border-[#E5E0DA] flex items-center justify-center mb-2 text-[#3F5E4D] font-display font-bold">A</div>
+          <span class="font-display text-sm font-semibold text-[#1F1B18]">${escapeHTML(title)}</span>
+          <span class="text-xs text-[#6B625B] mt-1">${escapeHTML(subtitle)}</span>
+        </div>
+      `;
+    }
+
+    function showToast(msg) {
+      const root = document.getElementById('toast-root');
+      root.innerHTML = `<div class="px-4 py-3 rounded-xl bg-[#1F1B18] text-white text-xs sm:text-sm font-medium shadow-lg">${escapeHTML(msg)}</div>`;
+      setTimeout(() => { root.innerHTML = ''; }, 2500);
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      renderCatalog();
+    }
+
+    function setSearchQuery(q) {
+      state.search = q.trim().toLowerCase();
+      renderCatalog();
+    }
+
+    function renderCartBadge() {
+      const count = state.cart.reduce((sum, item) => {
+        const exists = state.products.some(p => p.id === item.productId);
+        return exists ? sum + item.quantity : sum;
+      }, 0);
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = count;
+      if (count > 0) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+      }
+    }
+
+    function renderCatalog() {
+      const baseCategories = ['ทั้งหมด', 'ลดสิวและจุดด่างดำ', 'ผลัดเซลล์ผิวและสครับ', 'ผิวกระจ่างใสและชุ่มชื้น', 'ปลอบประโลมผิวแพ้ง่าย'];
+      const extraCats = state.products.map(p => p.category).filter(c => !baseCategories.includes(c));
+      const categories = [...baseCategories, ...new Set(extraCats)];
+
+      document.getElementById('category-tabs').innerHTML = categories.map(cat => {
+        const active = state.category === cat;
+        return `<button type="button" onclick="setCategory('${escapeHTML(cat)}')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${active ? 'bg-[#1F1B18] text-white' : 'bg-white border border-[#E5E0DA] text-[#524943] hover:text-[#1F1B18]'}">${escapeHTML(cat)}</button>`;
+      }).join('');
+
+      const filtered = state.products.filter(p => {
+        const matchCat = state.category === 'ทั้งหมด' || p.category === state.category;
+        const q = state.search;
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('product-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-[#E5E0DA] p-12 text-center">
+            <p class="font-display text-lg font-semibold">ไม่พบสูตรสบู่ที่ค้นหา</p>
+            <button type="button" onclick="setCategory('ทั้งหมด'); document.getElementById('search-input').value=''; setSearchQuery('');" class="mt-4 px-5 py-2 rounded-lg bg-[#9E2A55] text-white text-xs font-semibold">แสดงสินค้าทั้งหมด</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="group bg-white rounded-2xl border border-[#E5E0DA] overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-all">
+          <button type="button" onclick="openProductDetail('${escapeHTML(p.id)}')" class="aspect-[4/3] w-full bg-[#F2F0EC] overflow-hidden text-left">
+            <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.outerHTML = buildFallbackVisual('${escapeHTML(p.name)}')" class="w-full h-full object-cover" />
+          </button>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-1.5 text-xs text-[#6B625B] mb-1.5 truncate">
+                <span class="truncate">${escapeHTML(p.category)}</span>
+                <span>·</span>
+                <span class="${p.inStock ? 'text-[#3F5E4D]' : 'text-[#B91C1C]'} font-medium shrink-0">${p.inStock ? 'พร้อมส่ง' : 'สินค้าหมด'}</span>
+              </div>
+              <button type="button" onclick="openProductDetail('${escapeHTML(p.id)}')" class="text-left w-full">
+                <h3 class="font-display text-base font-semibold text-[#1F1B18] group-hover:text-[#9E2A55] leading-snug line-clamp-2">${escapeHTML(p.name)}</h3>
+              </button>
+              <p class="mt-2 text-xs sm:text-sm text-[#6B625B] line-clamp-2">${escapeHTML(p.description)}</p>
+            </div>
+            <div class="pt-3 border-t border-[#EAE6E1] flex items-center justify-between gap-2">
+              <div>
+                <span class="font-display text-xl font-bold text-[#9E2A55] tabular-nums">${formatBaht(p.price)}</span>
+                <span class="text-xs text-[#6B625B]">/ ก้อน</span>
+              </div>
+              <button type="button" ${p.inStock ? '' : 'disabled'} onclick="addToCart('${escapeHTML(p.id)}', 1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#9E2A55] text-white text-xs font-semibold hover:bg-[#842146] disabled:bg-[#D4CEC7] whitespace-nowrap">
+                <span>${p.inStock ? 'หยิบใส่ตะกร้า' : 'สินค้าหมด'}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(productId, qty = 1) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product || !product.inStock) return;
+      const existing = state.cart.find(i => i.productId === productId);
+      if (existing) existing.quantity += qty;
+      else state.cart.push({ productId, quantity: qty });
+      saveState();
+      renderCartBadge();
+      showToast(`เพิ่ม "${product.name}" ลงตะกร้าแล้ว (${qty} ก้อน)`);
+    }
+
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function openProductDetail(productId) {
+      const p = state.products.find(item => item.id === productId);
+      if (!p) return;
+      window._detailQty = 1;
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onclick="closeModal()">
+          <div class="relative w-full max-w-3xl bg-white rounded-2xl border border-[#E5E0DA] shadow-xl overflow-hidden max-h-[90vh] grid grid-cols-1 md:grid-cols-2" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-lg bg-white border border-[#E5E0DA] flex items-center justify-center">✕</button>
+            <div class="bg-[#F2F0EC] min-h-[260px]">
+              <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.outerHTML = buildFallbackVisual('${escapeHTML(p.name)}')" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col justify-between gap-5 overflow-y-auto">
+              <div>
+                <p class="text-xs text-[#6B625B] mb-2">${escapeHTML(p.category)} · ${escapeHTML(p.weight || '80 กรัม')}</p>
+                <h2 class="font-display text-2xl font-bold text-[#1F1B18]">${escapeHTML(p.name)}</h2>
+                <div class="mt-3 font-display text-3xl font-bold text-[#9E2A55] tabular-nums">${formatBaht(p.price)} <span class="text-sm font-normal text-[#6B625B]">/ ก้อน</span></div>
+                <p class="mt-4 text-sm text-[#433C37] leading-relaxed">${escapeHTML(p.description)}</p>
+                ${(p.ingredients && p.ingredients.length) ? `<div class="mt-4 pt-4 border-t border-[#EAE6E1]"><p class="text-xs font-semibold mb-1">ส่วนผสมสำคัญ</p><p class="text-sm text-[#524943]">${escapeHTML(p.ingredients.join(' · '))}</p></div>` : ''}
+                ${(p.benefits && p.benefits.length) ? `<div class="mt-4 pt-4 border-t border-[#EAE6E1]"><p class="text-xs font-semibold mb-1">สรรพคุณเด่น</p><ul class="text-sm text-[#433C37] space-y-1 list-disc pl-4">${p.benefits.map(b => `<li>${escapeHTML(b)}</li>`).join('')}</ul></div>` : ''}
+              </div>
+              <div class="pt-4 border-t border-[#EAE6E1] flex items-center gap-3">
+                <div class="inline-flex items-center border border-[#E5E0DA] rounded-lg">
+                  <button type="button" onclick="window._detailQty = Math.max(1, window._detailQty - 1); document.getElementById('detail-qty').textContent = window._detailQty" class="w-10 h-10 font-bold">-</button>
+                  <span id="detail-qty" class="w-8 text-center text-sm font-semibold tabular-nums">1</span>
+                  <button type="button" onclick="window._detailQty += 1; document.getElementById('detail-qty').textContent = window._detailQty" class="w-10 h-10 font-bold">+</button>
+                </div>
+                <button type="button" ${p.inStock ? '' : 'disabled'} onclick="addToCart('${escapeHTML(p.id)}', window._detailQty); closeModal();" class="flex-1 h-10 px-5 rounded-lg bg-[#9E2A55] text-white text-sm font-semibold hover:bg-[#842146] disabled:bg-[#D4CEC7]">
+                  ${p.inStock ? 'เพิ่มลงตะกร้า' : 'สินค้าหมด'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function calculateCartTotals() {
+      const items = state.cart.map(ci => {
+        const product = state.products.find(p => p.id === ci.productId);
+        return product ? { ...ci, product } : null;
+      }).filter(Boolean);
+      const totalBars = items.reduce((s, i) => s + i.quantity, 0);
+      const subtotal = items.reduce((s, i) => s + i.product.price * i.quantity, 0);
+      const shippingFee = totalBars === 0 ? 0 : (totalBars >= FREE_SHIPPING_MIN_BARS ? 0 : SHIPPING_FEE);
+      return { items, totalBars, subtotal, shippingFee, total: subtotal + shippingFee };
+    }
+
+    function updateCartQty(productId, delta) {
+      state.cart = state.cart.map(i => i.productId === productId ? { ...i, quantity: i.quantity + delta } : i).filter(i => i.quantity > 0);
+      saveState();
+      renderCartBadge();
+      openCart();
+    }
+
+    function openCart() {
+      const { items, totalBars, subtotal, shippingFee, total } = calculateCartTotals();
+      const remaining = Math.max(0, FREE_SHIPPING_MIN_BARS - totalBars);
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 z-50 flex justify-end bg-black/45" onclick="closeModal()">
+          <aside class="w-full max-w-md bg-white h-full flex flex-col border-l border-[#E5E0DA] shadow-2xl" onclick="event.stopPropagation()">
+            <div class="px-6 py-4 border-b border-[#EAE6E1] flex items-center justify-between">
+              <div>
+                <h2 class="font-display text-lg font-bold">ตะกร้าสินค้า</h2>
+                <p class="text-xs text-[#6B625B] tabular-nums">จำนวนทั้งหมด ${totalBars} ก้อน</p>
+              </div>
+              <button onclick="closeModal()" class="w-9 h-9 rounded-lg border border-[#E5E0DA]">✕</button>
+            </div>
+            ${totalBars > 0 ? `
+              <div class="px-6 py-3 bg-[#F4F6F4] border-b border-[#E5E0DA] text-xs font-medium text-[#3F5E4D]">
+                ${remaining === 0 ? 'คำสั่งซื้อนี้ได้รับสิทธิ์จัดส่งฟรีแล้ว!' : `เพิ่มอีก ${remaining} ก้อน รับสิทธิ์จัดส่งฟรี (ครบ 5 ก้อน)`}
+              </div>` : ''}
+            <div class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-[#EAE6E1]">
+              ${items.length === 0 ? '<p class="text-center text-sm text-[#6B625B] py-16">ตะกร้าสินค้าของคุณยังว่างอยู่</p>' : items.map(({ product, quantity }) => `
+                <div class="py-4 flex gap-4">
+                  <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" class="w-16 h-16 rounded-xl object-cover bg-[#F2F0EC] shrink-0" />
+                  <div class="flex-1 min-w-0">
+                    <div class="flex justify-between gap-2">
+                      <h3 class="font-display text-sm font-semibold truncate">${escapeHTML(product.name)}</h3>
+                      <button onclick="updateCartQty('${escapeHTML(product.id)}', -999)" class="text-xs text-[#B91C1C]">ลบ</button>
+                    </div>
+                    <p class="text-xs text-[#6B625B] tabular-nums">${formatBaht(product.price)} / ก้อน</p>
+                    <div class="flex items-center justify-between mt-2">
+                      <div class="inline-flex border border-[#E5E0DA] rounded-lg">
+                        <button onclick="updateCartQty('${escapeHTML(product.id)}', -1)" class="w-7 h-7">-</button>
+                        <span class="w-7 text-center text-xs leading-7 font-semibold tabular-nums">${quantity}</span>
+                        <button onclick="updateCartQty('${escapeHTML(product.id)}', 1)" class="w-7 h-7">+</button>
+                      </div>
+                      <span class="font-display text-sm font-bold tabular-nums">${formatBaht(product.price * quantity)}</span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            ${items.length > 0 ? `
+              <div class="p-6 border-t border-[#E5E0DA] bg-[#FAF8F6] space-y-3 text-sm">
+                <div class="flex justify-between"><span>ยอดรวมสินค้า</span><span class="tabular-nums font-medium">${formatBaht(subtotal)}</span></div>
+                <div class="flex justify-between"><span>ค่าจัดส่ง</span><span class="tabular-nums font-medium">${shippingFee === 0 ? 'ฟรี (฿0)' : formatBaht(shippingFee)}</span></div>
+                <div class="pt-2 border-t border-[#E5E0DA] flex justify-between font-display font-bold text-base">
+                  <span>ยอดชำระสุทธิ</span><span class="text-[#9E2A55] tabular-nums">${formatBaht(total)}</span>
+                </div>
+                <button onclick="openCheckout()" class="w-full py-3 rounded-lg bg-[#9E2A55] text-white font-semibold hover:bg-[#842146]">ดำเนินการสั่งซื้อ</button>
+              </div>` : ''}
+          </aside>
+        </div>
+      `;
+    }
+
+    function openCheckout() {
+      const { items, totalBars, subtotal, shippingFee, total } = calculateCartTotals();
+      if (items.length === 0) return;
+      window._payMethod = 'transfer';
+      window._slipData = '';
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onclick="closeModal()">
+          <div class="w-full max-w-2xl bg-white rounded-2xl border border-[#E5E0DA] shadow-xl max-h-[92vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+            <div class="px-6 py-4 border-b border-[#EAE6E1] flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold">ชำระเงินและยืนยันคำสั่งซื้อ</h2>
+              <button onclick="closeModal()" class="w-8 h-8 rounded-lg border border-[#E5E0DA]">✕</button>
+            </div>
+            <form onsubmit="submitCheckout(event)" class="p-6 overflow-y-auto space-y-5 text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="co-name" required placeholder="ชื่อ-นามสกุล *" class="px-3.5 py-2.5 rounded-lg border border-[#E5E0DA] bg-[#FAF8F6]" />
+                <input id="co-phone" required placeholder="เบอร์โทรศัพท์ *" class="px-3.5 py-2.5 rounded-lg border border-[#E5E0DA] bg-[#FAF8F6]" />
+                <textarea id="co-address" required rows="2" placeholder="ที่อยู่สำหรับจัดส่ง *" class="sm:col-span-2 px-3.5 py-2.5 rounded-lg border border-[#E5E0DA] bg-[#FAF8F6]"></textarea>
+              </div>
+              <div>
+                <p class="font-display font-semibold mb-2">ช่องทางชำระเงิน</p>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" id="pm-transfer" onclick="selectPayMethod('transfer')" class="p-2.5 rounded-xl border border-[#9E2A55] bg-[#9E2A55]/5 text-xs font-semibold text-[#9E2A55]">โอน / สลิป QR</button>
+                  <button type="button" id="pm-cod" onclick="selectPayMethod('cod')" class="p-2.5 rounded-xl border border-[#E5E0DA] text-xs font-semibold">เก็บเงินปลายทาง</button>
+                  <button type="button" id="pm-card" onclick="selectPayMethod('card')" class="p-2.5 rounded-xl border border-[#E5E0DA] text-xs font-semibold">บัตรเครดิต/เดบิต</button>
+                </div>
+                <div id="pay-details" class="mt-3 p-4 rounded-xl bg-[#FAF8F6] border border-[#E5E0DA]"></div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#FAF8F6] border border-[#E5E0DA] space-y-1">
+                <div class="flex justify-between"><span>สินค้า (${totalBars} ก้อน)</span><span class="tabular-nums">${formatBaht(subtotal)}</span></div>
+                <div class="flex justify-between"><span>ค่าจัดส่ง</span><span class="tabular-nums">${shippingFee === 0 ? 'ฟรี' : formatBaht(shippingFee)}</span></div>
+                <div class="flex justify-between font-display font-bold text-base pt-2 border-t border-[#E5E0DA]">
+                  <span>ยอดรวมสุทธิ</span><span class="text-[#9E2A55] tabular-nums">${formatBaht(total)}</span>
+                </div>
+              </div>
+              <p id="co-error" class="hidden text-xs text-[#B91C1C] font-medium"></p>
+              <button type="submit" class="w-full py-3 rounded-lg bg-[#9E2A55] text-white font-semibold hover:bg-[#842146]">ยืนยันคำสั่งซื้อ (${formatBaht(total)})</button>
+            </form>
+          </div>
+        </div>
+      `;
+      selectPayMethod('transfer');
+    }
+
+    function selectPayMethod(method) {
+      window._payMethod = method;
+      ['transfer', 'cod', 'card'].forEach(m => {
+        const el = document.getElementById('pm-' + m);
+        if (m === method) el.className = 'p-2.5 rounded-xl border border-[#9E2A55] bg-[#9E2A55]/5 text-xs font-semibold text-[#9E2A55]';
+        else el.className = 'p-2.5 rounded-xl border border-[#E5E0DA] text-xs font-semibold';
+      });
+      const box = document.getElementById('pay-details');
+      if (method === 'transfer') {
+        box.innerHTML = `
+          <p class="font-semibold">ธนาคารกสิกรไทย · 123-4-56789-0 · บจก. อารยา เนเชอรัล โซป</p>
+          <label class="block text-xs font-semibold mt-3 mb-1">อัปโหลดสลิปโอนเงิน *</label>
+          <input type="file" accept="image/*" onchange="handleSlipFile(this)" class="text-xs" />
+          <div id="slip-preview" class="mt-2"></div>
+        `;
+      } else if (method === 'cod') {
+        box.innerHTML = `<p class="text-xs">ชำระเงินสดกับพนักงานขนส่งเมื่อได้รับสินค้าถึงหน้าบ้าน</p>`;
+      } else {
+        box.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <input id="card-num" placeholder="หมายเลขบัตร 16 หลัก" class="col-span-2 px-3 py-2 rounded border bg-white text-xs" />
+            <input id="card-exp" placeholder="MM/YY" class="px-3 py-2 rounded border bg-white text-xs" />
+            <input id="card-cvv" placeholder="CVV" class="px-3 py-2 rounded border bg-white text-xs" />
+          </div>
+        `;
+      }
+    }
+
+    function handleSlipFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        window._slipData = reader.result;
+        document.getElementById('slip-preview').innerHTML = `<img src="${reader.result}" class="w-20 h-24 object-cover rounded border" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitCheckout(e) {
+      e.preventDefault();
+      const err = document.getElementById('co-error');
+      const { items, totalBars, subtotal, shippingFee, total } = calculateCartTotals();
+      if (window._payMethod === 'transfer' && !window._slipData) {
+        err.textContent = 'กรุณาอัปโหลดรูปภาพสลิปโอนเงิน';
+        err.classList.remove('hidden');
+        return;
+      }
+      const order = {
+        id: 'ARY-' + Math.floor(100000 + Math.random() * 900000),
+        createdAt: new Date().toISOString(),
+        customer: {
+          fullName: document.getElementById('co-name').value.trim(),
+          phone: document.getElementById('co-phone').value.trim(),
+          address: document.getElementById('co-address').value.trim()
+        },
+        items: items.map(i => ({ productId: i.product.id, name: i.product.name, price: i.product.price, quantity: i.quantity })),
+        subtotal, shippingFee, total, totalBars,
+        paymentMethod: window._payMethod,
+        slipImage: window._payMethod === 'transfer' ? window._slipData : '',
+        status: 'รอตรวจสอบ'
+      };
+      state.orders.unshift(order);
+      state.cart = [];
+      saveState();
+      renderCartBadge();
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+          <div class="w-full max-w-md bg-white rounded-2xl p-6 text-center space-y-4">
+            <h2 class="font-display text-2xl font-bold text-[#3F5E4D]">สั่งซื้อสินค้าสำเร็จ</h2>
+            <p class="text-sm">หมายเลขคำสั่งซื้อ: <strong class="text-[#9E2A55] font-mono">${order.id}</strong></p>
+            <p class="text-sm">ยอดชำระรวม: <strong class="tabular-nums">${formatBaht(order.total)}</strong></p>
+            <button onclick="closeModal()" class="w-full py-2.5 rounded-lg bg-[#9E2A55] text-white text-sm font-semibold">กลับสู่หน้าร้านค้า</button>
+          </div>
+        </div>
+      `;
+    }
+
+    renderCatalog();
+    renderCartBadge();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARAYA Admin — ระบบจัดการหลังบ้าน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-display: 'Prompt', sans-serif;
+      --font-body: 'IBM Plex Sans Thai', sans-serif;
+    }
+    html { font-family: var(--font-body); }
+    h1, h2, h3, .font-display { font-family: var(--font-display); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-[#FAF8F6] text-[#1F1B18] antialiased min-h-screen">
+  <div id="app"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      products: 'araya_products_v1',
+      orders: 'araya_orders_v1'
+    };
+    const ADMIN_PIN = '110353';
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'araya-tamarind',
+        name: 'สบู่สครับมะขามแท้ ARAYA',
+        englishName: 'Tamarind Herbal Scrub Soap',
+        category: 'ลดสิวและจุดด่างดำ',
+        price: 49,
+        weight: '80 กรัม',
+        image: './assets/aistudio/ARAYA_Tamarind_Scrub_Soap_Advertisement_7f33b8bc.png',
+        description: 'ผสานเนื้อมะขามเปียกแท้เข้มข้นและกรด AHA จากธรรมชาติ ช่วยลดเลือนรอยสิว จุดด่างดำ และผิวหมองคล้ำ ให้ผิวดูกระจ่างใสสม่ำเสมอ',
+        ingredients: ['เนื้อมะขามเปียกสกัดธรรมชาติ', 'น้ำผึ้งป่าแท้', 'น้ำมันมะพร้าวสกัดเย็น', 'วิตามินอี'],
+        benefits: ['ลดเลือนรอยดำจากสิว', 'ผลัดเซลล์ผิวอย่างอ่อนโยน', 'ฟองนุ่มละเอียดไม่แห้งตึง'],
+        inStock: true
+      },
+      {
+        id: 'araya-coffee',
+        name: 'สบู่สครับกาแฟอาราบิก้า ARAYA',
+        englishName: 'Arabica Coffee Scrub Soap',
+        category: 'ผลัดเซลล์ผิวและสครับ',
+        price: 49,
+        weight: '80 กรัม',
+        image: './assets/aistudio/ARAYA_Coffee_Scrub_Soap_Advertisement_a2cb1b0d.png',
+        description: 'กากกาแฟอาราบิก้าบดละเอียดพิเศษ ช่วยขัดผิวอย่างนุ่มนวลไม่บาดผิว ลดความหยาบกร้าน และเผยผิวเนียนนุ่มน่าสัมผัส',
+        ingredients: ['เมล็ดกาแฟอาราบิก้าคั่วบด', 'น้ำมันรำข้าวบริสุทธิ์', 'สารสกัดขมิ้นชัน', 'กลีเซอรีนจากพืช'],
+        benefits: ['ขจัดสิ่งสกปรกอุดตัน', 'ลดความหยาบกร้านข้อศอกและหัวเข่า', 'กลิ่นหอมกาแฟคั่วผ่อนคลาย'],
+        inStock: true
+      },
+      {
+        id: 'araya-rice',
+        name: 'สบู่นมข้าวหอมมะลิบริสุทธิ์ ARAYA',
+        englishName: 'Jasmine Rice Milk Herbal Soap',
+        category: 'ผิวกระจ่างใสและชุ่มชื้น',
+        price: 49,
+        weight: '80 กรัม',
+        image: './assets/aistudio/ARAYA_soap_rice_9112df08.webp',
+        description: 'อุดมด้วยสารสกัดน้ำนมข้าวหอมมะลิและจมูกข้าว ช่วยเติมความชุ่มชื้นล้ำลึก บำรุงผิวให้เนียนละเอียดแลดูกระจ่างใส',
+        ingredients: ['น้ำนมข้าวหอมมะลิไทยแท้', 'น้ำมันจมูกข้าว', 'วิตามินบี 3', 'เชียร์บัตเตอร์'],
+        benefits: ['บำรุงผิวแห้งกร้านให้นุ่มเด้ง', 'ปรับสีผิวให้สว่างกระจ่างใส', 'ใช้ได้ทั้งผิวหน้าและผิวกาย'],
+        inStock: true
+      },
+      {
+        id: 'araya-tomato',
+        name: 'สบู่สมุนไพรมะเขือเทศสด ARAYA',
+        englishName: 'Fresh Tomato Lycopene Soap',
+        category: 'ปลอบประโลมผิวแพ้ง่าย',
+        price: 49,
+        weight: '80 กรัม',
+        image: './assets/aistudio/ARAYA_soap_tomato_43dd5592.webp',
+        description: 'สารสกัดมะเขือเทศสดอุดมด้วยไลโคปีนและวิตามินซี ช่วยปลอบประโลมผิวที่ไวต่อแสงแดด และช่วยให้ผิวดูอมชมพูสุขภาพดี',
+        ingredients: ['สารสกัดมะเขือเทศสด', 'ว่านหางจระเข้ออร์แกนิก', 'คอลลาเจนจากพืช', 'วิตามินซี'],
+        benefits: ['ฟื้นบำรุงผิวคล้ำเสียจากแดด', 'ปลอบประโลมผิวบอบบางแพ้ง่าย', 'ผิวแลดูเรียบเนียนอมชมพู'],
+        inStock: true
+      }
+    ];
+
+    let state = {
+      unlocked: false,
+      tab: 'products',
+      products: loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS),
+      orders: loadJSON(STORAGE_KEYS.orders, []),
+      showForm: false,
+      editingId: null
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) {
+          localStorage.setItem(key, JSON.stringify(fallback));
+          return JSON.parse(JSON.stringify(fallback));
+        }
+        return JSON.parse(raw);
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(state.products));
+      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders));
+    }
+
+    function formatBaht(n) {
+      return '฿' + Number(n || 0).toLocaleString('th-TH');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderLogin() {
+      document.getElementById('app').innerHTML = `
+        <div class="min-h-screen flex items-center justify-center p-4">
+          <div class="w-full max-w-sm bg-white rounded-2xl border border-[#E5E0DA] shadow-sm p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-lg font-bold text-[#9E2A55]">ARAYA Admin</span>
+            </div>
+            <h1 class="font-display text-xl font-bold text-[#1F1B18]">ลงชื่อเข้าใช้ระบบหลังบ้าน</h1>
+            <p class="text-xs text-[#6B625B] mt-1.5 leading-relaxed">
+              หน้านี้แยกจากหน้าแนะนำสินค้าเพื่อความปลอดภัย กรุณากรอกรหัสผ่านผู้ดูแลระบบทุกครั้งก่อนเข้าใช้งาน
+            </p>
+            <form onsubmit="handleLogin(event)" autocomplete="off" class="mt-6 space-y-4">
+              <div>
+                <label class="block text-xs font-medium text-[#524943] mb-1.5">รหัสผ่านแอดมิน (PIN)</label>
+                <input id="pin-input" type="password" inputmode="numeric" autocomplete="new-password" required placeholder="กรอกรหัส PIN แอดมิน" class="w-full px-3.5 py-2.5 rounded-lg border border-[#E5E0DA] bg-[#FAF8F6] text-base font-mono tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-[#9E2A55] focus:bg-white" />
+              </div>
+              <p id="pin-err" class="hidden text-xs text-[#B91C1C] font-medium"></p>
+              <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-[#9E2A55] text-white text-sm font-semibold hover:bg-[#842146]">ลงชื่อเข้าใช้แอดมิน</button>
+            </form>
+            <div class="mt-5 pt-4 border-t border-[#EAE6E1] text-center">
+              <a href="./index.html" class="text-xs font-medium text-[#6B625B] hover:text-[#1F1B18]">← กลับไปหน้าแนะนำสินค้า</a>
+            </div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => { const el = document.getElementById('pin-input'); if (el) el.focus(); }, 20);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('pin-input');
+      if (input.value.trim() === ADMIN_PIN) {
+        state.unlocked = true;
+        state.products = loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS);
+        state.orders = loadJSON(STORAGE_KEYS.orders, []);
+        renderDashboard();
+      } else {
+        input.value = '';
+        const err = document.getElementById('pin-err');
+        err.textContent = 'รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      state.unlocked = false;
+      state.showForm = false;
+      state.editingId = null;
+      renderLogin();
+    }
+
+    function renderDashboard() {
+      if (!state.unlocked) { renderLogin(); return; }
+      const editing = state.editingId ? state.products.find(p => p.id === state.editingId) : null;
+      document.getElementById('app').innerHTML = `
+        <header class="sticky top-0 z-40 bg-white border-b border-[#E5E0DA]">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <span class="font-display text-lg font-bold text-[#9E2A55]">ARAYA Admin</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="state.tab='products'; renderDashboard()" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${state.tab === 'products' ? 'bg-[#1F1B18] text-white' : 'bg-[#F2F0EC]'}">สินค้า (${state.products.length})</button>
+              <button onclick="state.tab='orders'; renderDashboard()" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${state.tab === 'orders' ? 'bg-[#1F1B18] text-white' : 'bg-[#F2F0EC]'}">คำสั่งซื้อ (${state.orders.length})</button>
+              <a href="./index.html" onclick="state.unlocked=false;" class="px-3 py-1.5 rounded-lg border border-[#E5E0DA] text-xs font-medium">ไปหน้าร้านค้า</a>
+              <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C] text-xs font-medium">ออกจากระบบ</button>
+            </div>
+          </div>
+        </header>
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          ${state.tab === 'products' ? `
+            <div class="flex flex-wrap justify-between items-center gap-3">
+              <div>
+                <h1 class="font-display text-xl font-bold">จัดการรายการสบู่สมุนไพร</h1>
+                <p class="text-xs text-[#6B625B]">เพิ่ม แก้ไข หรือลบสินค้าได้ทันที ข้อมูลจะซิงค์กับหน้าแนะนำสินค้าอัตโนมัติ</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); saveAll(); renderDashboard();" class="px-3 py-2 rounded-lg border bg-white text-xs font-medium">คืนค่าสูตรเริ่มต้น 4 สูตร</button>
+                <button onclick="state.editingId = null; state.showForm = true; renderDashboard()" class="px-4 py-2 rounded-lg bg-[#9E2A55] text-white text-xs font-semibold">+ เพิ่มสูตรสบู่ใหม่</button>
+              </div>
+            </div>
+            ${state.showForm ? `
+              <form onsubmit="saveProduct(event)" class="bg-white p-5 rounded-2xl border border-[#E5E0DA] grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <input id="ap-name" required value="${escapeHTML(editing ? editing.name : '')}" placeholder="ชื่อสินค้า *" class="px-3 py-2 rounded-lg border border-[#E5E0DA]" />
+                <input id="ap-cat" required value="${escapeHTML(editing ? editing.category : 'ลดสิวและจุดด่างดำ')}" placeholder="หมวดหมู่ *" class="px-3 py-2 rounded-lg border border-[#E5E0DA]" />
+                <input id="ap-price" type="number" required value="${editing ? editing.price : 49}" placeholder="ราคา (บาท) *" class="px-3 py-2 rounded-lg border border-[#E5E0DA]" />
+                <input id="ap-img" required value="${escapeHTML(editing ? editing.image : './assets/aistudio/ARAYA_Tamarind_Scrub_Soap_Advertisement_7f33b8bc.png')}" placeholder="URL รูปภาพ *" class="px-3 py-2 rounded-lg border border-[#E5E0DA]" />
+                <textarea id="ap-desc" required rows="2" placeholder="คำอธิบายสินค้า *" class="sm:col-span-2 px-3 py-2 rounded-lg border border-[#E5E0DA]">${escapeHTML(editing ? editing.description : '')}</textarea>
+                <div class="sm:col-span-2 flex justify-end gap-2">
+                  <button type="button" onclick="state.showForm=false; renderDashboard()" class="px-4 py-2 border rounded-lg text-xs">ยกเลิก</button>
+                  <button type="submit" class="px-5 py-2 bg-[#9E2A55] text-white rounded-lg text-xs font-semibold">บันทึกสินค้า</button>
+                </div>
+              </form>
+            ` : ''}
+            <div class="bg-white rounded-2xl border border-[#E5E0DA] divide-y">
+              ${state.products.map(p => `
+                <div class="p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="${escapeHTML(p.image)}" class="w-12 h-12 rounded-lg object-cover bg-[#F2F0EC]" />
+                    <div class="min-w-0">
+                      <div class="font-semibold text-sm truncate">${escapeHTML(p.name)}</div>
+                      <div class="text-xs text-[#6B625B]">${escapeHTML(p.category)} · ${formatBaht(p.price)}</div>
+                    </div>
+                  </div>
+                  <div class="flex gap-2 shrink-0">
+                    <button onclick="state.editingId='${escapeHTML(p.id)}'; state.showForm=true; renderDashboard()" class="px-3 py-1.5 border rounded-lg text-xs">แก้ไข</button>
+                    <button onclick="state.products = state.products.filter(x => x.id !== '${escapeHTML(p.id)}'); saveAll(); renderDashboard();" class="px-3 py-1.5 border border-[#FECACA] text-[#B91C1C] rounded-lg text-xs">ลบ</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div>
+              <h1 class="font-display text-xl font-bold">รายการคำสั่งซื้อจากลูกค้า</h1>
+              <p class="text-xs text-[#6B625B]">ตรวจสอบสลิปโอนเงิน ที่อยู่จัดส่ง และอัปเดตสถานะคำสั่งซื้อ</p>
+            </div>
+            <div class="space-y-3">
+              ${state.orders.length === 0 ? '<p class="bg-white p-10 text-center rounded-2xl border border-[#E5E0DA] text-sm text-[#6B625B]">ยังไม่มีคำสั่งซื้อในระบบ</p>' : state.orders.map(o => `
+                <div class="bg-white p-4 rounded-2xl border border-[#E5E0DA] space-y-2 text-sm">
+                  <div class="flex flex-wrap justify-between gap-2">
+                    <strong class="font-mono text-[#9E2A55]">${escapeHTML(o.id)}</strong>
+                    <select onchange="updateOrderStatus('${escapeHTML(o.id)}', this.value)" class="px-2 py-1 border rounded text-xs font-semibold">
+                      ${['รอตรวจสอบ', 'กำลังจัดส่ง', 'จัดส่งสำเร็จ', 'ยกเลิกคำสั่งซื้อ'].map(st => `<option ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </div>
+                  <p class="text-xs">ลูกค้า: ${escapeHTML(o.customer.fullName)} (${escapeHTML(o.customer.phone)}) — ${escapeHTML(o.customer.address)}</p>
+                  <p class="text-xs font-semibold">ยอดสุทธิ: ${formatBaht(o.total)} (${o.totalBars} ก้อน) · ${o.paymentMethod === 'transfer' ? 'โอนเงิน/สลิป' : o.paymentMethod === 'cod' ? 'เก็บเงินปลายทาง' : 'บัตรเครดิต'}</p>
+                  ${o.slipImage ? `<img src="${o.slipImage}" class="w-24 h-28 object-cover rounded border mt-1" />` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </main>
+      `;
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const item = {
+        id: state.editingId || ('araya-' + Date.now()),
+        name: document.getElementById('ap-name').value.trim(),
+        englishName: '',
+        category: document.getElementById('ap-cat').value.trim(),
+        price: Number(document.getElementById('ap-price').value) || 49,
+        weight: '80 กรัม',
+        image: document.getElementById('ap-img').value.trim(),
+        description: document.getElementById('ap-desc').value.trim(),
+        ingredients: [],
+        benefits: [],
+        inStock: true
+      };
+      if (state.editingId) {
+        state.products = state.products.map(p => p.id === state.editingId ? item : p);
+      } else {
+        state.products.push(item);
+      }
+      state.showForm = false;
+      state.editingId = null;
+      saveAll();
+      renderDashboard();
+    }
+
+    function updateOrderStatus(orderId, status) {
+      state.orders = state.orders.map(o => o.id === orderId ? { ...o, status } : o);
+      saveAll();
+    }
+
+    renderLogin();
+  </script>
+</body>
+</html>
